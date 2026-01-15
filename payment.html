@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7e6c1;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        form {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .card-form, .net-bank-form {
+            display: none;
+            margin-top: 10px;
+        }
+
+        #card:checked ~ .card-form {
+            display: block;
+        }
+
+        #net-banking:checked ~ .net-bank-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="number"], input[type="text"] {
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        .upi_payment {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .upi_payment img {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        #submit {
+            background-color: green;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        #submit:hover {
+            background-color: darkgreen;
+        }
+
+        small {
+            font-size: 0.9em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+    <h1>Payment</h1>
+
+    <div class="section">
+        <h3>Wallet Balance</h3>
+        <p>Available: $58.7 <br>Final amount will be reduced by wallet balance.</p>
+        <input type="radio" name="wallet" id="wallet"> Use Wallet
+    </div>
+
+    <div class="section">
+        <h3>UPI Payment</h3>
+        <div class="upi_payment">
+            <img src="assets02/gpay.jpg" alt="GPay">
+            <img src="assets02/paytm.webp" alt="Paytm">
+            <img src="assets02/phonepe llogo.webp" alt="PhonePe">
+            <img src="assets02/paypl.webp" alt="PayPal">
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Other Payment Methods</h3>
+        <input type="radio" name="method" id="card">
+        <label for="card">Credit/Debit Card</label>
+        <div class="card-form">
+            <label>Card Number
+                <input type="number" id="card-number" placeholder="1234 5678 9012 3456" required>
+            </label>
+        </div>
+
+        <input type="radio" name="method" id="net-banking">
+        <label for="net-banking">Net Banking</label>
+        <div class="net-bank-form">
+            <label><input type="radio" name="bank" id="axis"> Axis Bank</label>
+            <label><input type="radio" name="bank" id="hdfc"> HDFC Bank</label>
+            <label><input type="radio" name="bank" id="sbi"> SBI</label>
+        </div>
+
+        <input type="radio" name="method" id="cod">
+        <label for="cod">Cash on Delivery</label>
+    </div>
+
+    <input type="button" id="submit" value="Pay / Continue" onclick="paymentSuccess()">
+</form>
+
+<script>
+function paymentSuccess() {
+    alert("Payment Successful! Redirecting to confirmation page...");
+    window.location.href = "success.html"; 
+}
+</script>
+
+</body>
+</html>
